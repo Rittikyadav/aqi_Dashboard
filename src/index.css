@@ -1,0 +1,521 @@
+@import "tailwindcss";
+
+/* ==========================================
+   IIT KHARAGPUR ENVIRONMENTAL PLATFORM
+   PREMIUM SCADA THEME v2
+========================================== */
+
+/* ==========================================
+   LIGHT THEME
+========================================== */
+
+:root {
+  /* Backgrounds */
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+
+  /* Borders */
+  --border-color: #dbe2ea;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #64748b;
+
+  /* Accents */
+  --accent: #06b6d4;
+  --accent-light: #22d3ee;
+
+  --accent-ai: #8b5cf6;
+  --accent-success: #22c55e;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Typography */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 900;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+
+  /* Shadows */
+  --shadow:
+    0 6px 20px rgba(0, 0, 0, 0.08);
+
+  --shadow-cyan:
+    0 0 20px rgba(6, 182, 212, 0.08);
+
+  --shadow-purple:
+    0 0 20px rgba(139, 92, 246, 0.08);
+
+  --shadow-green:
+    0 0 20px rgba(34, 197, 94, 0.08);
+
+  --header-glow:
+    rgba(16, 185, 129, 0.12);
+}
+
+/* ==========================================
+   DARK THEME
+========================================== */
+
+.dark {
+  /* Backgrounds */
+
+  --bg-primary: #020617;
+
+  /* FIXED */
+  --bg-secondary: #0f172a;
+
+  --bg-tertiary: #1e293b;
+
+  /* Borders */
+  --border-color: #334155;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+
+  /* Accents */
+  --accent: #06b6d4;
+  --accent-light: #22d3ee;
+
+  --accent-ai: #8b5cf6;
+  --accent-success: #22c55e;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Shadows */
+
+  --shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45);
+
+  --shadow-cyan:
+    0 0 25px rgba(6, 182, 212, 0.12);
+
+  --shadow-purple:
+    0 0 25px rgba(139, 92, 246, 0.12);
+
+  --shadow-green:
+    0 0 25px rgba(34, 197, 94, 0.12);
+
+  --header-glow:
+    rgba(59, 130, 246, 0.15);
+}
+
+/* ==========================================
+   GLOBAL
+========================================== */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+
+  overflow-x: hidden;
+
+  font-family:
+    Inter,
+    SF Pro Display,
+    system-ui,
+    sans-serif;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ==========================================
+   CARD SYSTEM
+========================================== */
+
+.card {
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 18px;
+
+  box-shadow: var(--shadow);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgba(6, 182, 212, 0.25);
+
+  box-shadow:
+    var(--shadow),
+    var(--shadow-cyan);
+}
+
+.card-hover {
+  transition: all 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* ==========================================
+   PREMIUM HEADER
+========================================== */
+
+.premium-header {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-color);
+
+  box-shadow:
+    var(--shadow),
+    var(--shadow-cyan);
+
+  transition: all 0.3s ease;
+}
+
+.premium-header::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at top right,
+      rgba(59, 130, 246, 0.12),
+      transparent 45%);
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   IIT TITLE
+========================================== */
+
+.iit-title {
+  background:
+    linear-gradient(90deg,
+      #003b7a,
+      #0058b3,
+      #0078ff);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 0 20px rgba(0, 120, 255, 0.15);
+
+  letter-spacing: 0.12em;
+}
+
+.dark .iit-title {
+  background:
+    linear-gradient(90deg,
+      #60a5fa,
+      #38bdf8,
+      #22d3ee);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================
+   LOGO GLOW
+========================================== */
+
+.logo-glow {
+  position: relative;
+}
+
+.logo-glow::before {
+  content: "";
+
+  position: absolute;
+  inset: -12px;
+
+  border-radius: 28px;
+
+  background:
+    radial-gradient(circle,
+      rgba(34, 211, 238, 0.2),
+      transparent);
+
+  filter: blur(18px);
+
+  z-index: 0;
+}
+
+.logo-glow img {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   SEARCH BAR
+========================================== */
+
+.search-glow {
+  border: 1px solid rgba(6, 182, 212, 0.15);
+
+  box-shadow:
+    0 0 20px rgba(6, 182, 212, 0.08);
+
+  transition: all 0.3s ease;
+}
+
+.search-glow:hover {
+  border-color: rgba(6, 182, 212, 0.25);
+}
+
+.search-glow:focus-within {
+  border-color: rgba(34, 211, 238, 0.45);
+
+  box-shadow:
+    0 0 25px rgba(34, 211, 238, 0.15);
+}
+
+/* ==========================================
+   STATUS CHIPS
+========================================== */
+
+.status-chip {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  transition: all 0.25s ease;
+}
+
+.status-chip:hover {
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-cyan);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 999px;
+
+  background: #22c55e;
+
+  animation: pulseDot 2s infinite;
+}
+
+/* ==========================================
+   GLOW HELPERS
+========================================== */
+
+.glow-green {
+  box-shadow:
+    0 0 12px rgba(34, 197, 94, 0.25),
+    0 0 30px rgba(34, 197, 94, 0.12);
+}
+
+.glow-cyan {
+  box-shadow:
+    0 0 12px rgba(6, 182, 212, 0.25),
+    0 0 30px rgba(6, 182, 212, 0.12);
+}
+
+.glow-purple {
+  box-shadow:
+    0 0 12px rgba(139, 92, 246, 0.25),
+    0 0 30px rgba(139, 92, 246, 0.12);
+}
+
+.glow-red {
+  box-shadow:
+    0 0 12px rgba(239, 68, 68, 0.25),
+    0 0 30px rgba(239, 68, 68, 0.12);
+}
+
+/* ==========================================
+   STATUS COLORS
+========================================== */
+
+.status-online {
+  color: var(--success);
+}
+
+.status-warning {
+  color: var(--warning);
+}
+
+.status-danger {
+  color: var(--danger);
+}
+
+/* ==========================================
+   TEXT HELPERS
+========================================== */
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-ai {
+  color: var(--accent-ai);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn-accent {
+  background: var(--accent);
+
+  color: white;
+
+  border-radius: 12px;
+
+  transition: all 0.25s ease;
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-cyan);
+}
+
+.btn-ai {
+  background: var(--accent-ai);
+
+  color: white;
+
+  border-radius: 12px;
+}
+
+.btn-ai:hover {
+  box-shadow: var(--shadow-purple);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes pulseGlow {
+  0% {
+    opacity: 0.7;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.7;
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+/* ==========================================
+   RECHARTS FIX
+========================================== */
+
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
